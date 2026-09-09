@@ -1,0 +1,5 @@
+# EMI Monitor — Nenhuma dependência externa (stdlib only)
+# Python 3.7+
+#
+# Instalar dependências (se houver futuras):
+# pip install -r requirements.txt
