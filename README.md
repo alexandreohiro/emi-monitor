@@ -9,19 +9,19 @@ A ideia por trás: motores, geradores e fontes elétricas com defeito emitem ru�
 1. Lê a força do sinal Wi-Fi (RSSI), com `netsh` no Windows e com `iwconfig` ou `/proc/net/wireless` no Linux.
 2. Guarda as últimas 10 leituras.
 3. Calcula o desvio padrão dessas leituras.
-4. Compara o resultado com o limiar, que é 5 dBm por padrão.
+4. Compara o resultado com o limiar, que é 5 dB por padrão.
 
 $$\sigma = \sqrt{\frac{\sum_{i=1}^{n}(x_i - \mu)^2}{n}}$$
 
 | Desvio padrão | Estado |
 |---|---|
 | abaixo do limiar | `ESTÁVEL` |
-| de 1 até 1,5 vez o limiar | `MODERADO` |
+| de 1 até menos de 1,5 vez o limiar | `MODERADO` |
 | a partir de 1,5 vez o limiar | `ALERTA` |
 
 ## Como rodar
 
-Python 3.7 ou mais novo, sem nenhuma dependência.
+Python 3.7 ou mais novo, sem biblioteca externa.
 
 ```bash
 python3 emi_monitor_mvp.py
@@ -30,7 +30,7 @@ python3 emi_monitor_mvp.py --threshold 4.5 --interval 0.5
 
 | Opção | Padrão | O que muda |
 |---|---|---|
-| `--threshold` | 5.0 | limiar do desvio padrão, em dBm |
+| `--threshold` | 5.0 | limiar do desvio padrão, em dB |
 | `--interval` | 1.0 | segundos entre as leituras |
 
 `Ctrl+C` encerra e mostra um resumo.
@@ -58,7 +58,7 @@ Saída do programa para uma sequência de teste em que o sinal cai de repente:
 
 - O sinal do Wi-Fi oscila por outros motivos: alguém andando pela sala, o notebook mudando de lugar, o roteador trocando de canal. O alerta diz que o sinal oscilou, não o que causou a oscilação.
 - Uma queda única continua pesando no cálculo até sair da janela de 10 leituras.
-- No Windows, o `netsh` informa o sinal em porcentagem inteira. A conversão usada é `dBm ≈ porcentagem / 2 − 100`, então cada passo vale 0,5 dBm.
+- No Windows, o `netsh` informa o sinal em porcentagem inteira. A conversão usada é `dBm ≈ porcentagem / 2 − 100`, então cada passo vale 0,5 dB.
 - O resumo final considera só as leituras que ainda estão na janela, no máximo 10.
 - Este repositório não traz comparação com um medidor de EMI.
 

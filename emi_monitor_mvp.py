@@ -106,8 +106,8 @@ class EMIMonitor:
                         # Última interface listada; extrai campos
                         parts = lines[-1].split()
                         if len(parts) >= 4:
-                            # Campo 3 geralmente é signal level em dBm
-                            signal_level = int(parts[3])
+                            # Campo 3 é o signal level em dBm, escrito como "-56."
+                            signal_level = float(parts[3])
                             return signal_level
                 return None
             except (FileNotFoundError, ValueError, IndexError):
